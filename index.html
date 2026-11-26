@@ -13,189 +13,348 @@
 try{var _p=JSON.parse(localStorage.getItem('contenidos_audiovisuales_prefs_v1')||'{}');var _d=_p.dark;if(_d==null&&window.matchMedia)_d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(_d)document.documentElement.classList.add('dark');}catch(e){}
 </script>
 <style>
-:root{--bg:#FFF8F0;--card:#ffffff;--ink:#101828;--muted:#667085;--line:#FFE0B3;--pill:#FFF1E0;--orange:#C2410C;--orange-bg:#C2410C;--on-accent:#ffffff;--blue:#1D4ED8;--blue-bg:#1D4ED8;--input:#FFFEFB;--danger:#B91C1C;--focus:#C2410C;--green:#15803D}
-html.dark,body.dark{--bg:#0B1220;--card:#131C2E;--ink:#F1F5FF;--muted:#A8B4CC;--line:#24314D;--pill:#1B2942;--input:#131C2E;--danger:#FF8A80;--focus:#FFB877;--orange:#FFB877;--orange-bg:#FFB877;--on-accent:#101828;--blue:#93C5FD;--blue-bg:#93C5FD;--green:#86EFAC}
+:root{
+  --bg:#F4EFE6; --bg-2:#EDE5D2; --surface:#FFFBF2; --card:#FFFCF6;
+  --ink:#10141D; --ink-2:#252D3A; --muted:#6F6A5E; --muted-2:#8D8779;
+  --line:#E3D9C2; --line-soft:#EEE6D2; --pill:#EFE8D6;
+  --amber:#F97316; --amber-deep:#C2410C; --amber-soft:#FFE8D3; --amber-ink:#10141D;
+  --orange:#C2410C; --orange-bg:#F97316; --on-accent:#10141D;
+  --blue:#252D3A; --blue-bg:#252D3A; --green:#2E7D4F; --danger:#B3261E; --focus:#C2410C;
+  --input:#FFFEF9; --shadow:0 10px 30px rgba(16,20,29,.08); --shadow-lg:0 18px 44px rgba(16,20,29,.14);
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:20px; --radius-sm:12px;
+}
+html.dark,body.dark{
+  --bg:#10141D; --bg-2:#0B0F18; --surface:#171E2E; --card:#1B2334;
+  --ink:#F4EFE6; --ink-2:#E8E0CE; --muted:#B3AC9D; --muted-2:#8E8A7F;
+  --line:#2E384A; --line-soft:#232E42; --pill:#252D3A;
+  --amber:#FB923C; --amber-deep:#FDBA74; --amber-soft:#2E1A0C; --amber-ink:#10141D;
+  --orange:#FB923C; --orange-bg:#FB923C; --on-accent:#10141D;
+  --blue:#E8E0CE; --blue-bg:#FB923C; --green:#86EFAC; --danger:#FF8A80; --focus:#FB923C;
+  --input:#1B2334; --shadow:0 12px 32px rgba(0,0,0,.35); --shadow-lg:0 22px 48px rgba(0,0,0,.45);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Ubuntu','Segoe UI',system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
-header{position:sticky;top:0;z-index:10;background:#0B1220;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
-header h1{margin:0;font-size:22px}
-header h1 span{color:#FFB877}
-header p{margin:2px 0 0;opacity:.8;font-size:13px}
-main{max-width:1180px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.card h2{margin:0 0 8px}
-.muted{color:var(--muted);font-size:13px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 420px at 12% -80px, rgba(249,115,22,.18), transparent 60%),radial-gradient(800px 380px at 95% 10%, rgba(37,45,58,.10), transparent 60%)}
+html.dark body::before{background:radial-gradient(900px 420px at 12% -80px, rgba(249,115,22,.14), transparent 60%),radial-gradient(800px 380px at 95% 10%, rgba(249,115,22,.06), transparent 60%)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+a{color:var(--amber-deep)} html.dark a{color:var(--amber)}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;line-height:1.08}
+.muted{color:var(--muted);font-size:13.5px;line-height:1.55}
+.opcional{font-weight:400;color:var(--muted);font-size:12px}
+.eyebrow{display:block;font-family:var(--font-body);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-deep)}
+html.dark .eyebrow{color:var(--amber)}
+
+/* ---------- HEADER: identidad + navegación ---------- */
+header{position:sticky;top:0;z-index:30;background:#10141D;color:#F4EFE6;box-shadow:0 10px 30px rgba(0,0,0,.25);border-bottom:1px solid rgba(249,115,22,.28)}
+.header-inner{max-width:1280px;margin:0 auto;padding:14px 20px 12px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.brand-mark{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:var(--amber);border-radius:15px;font-size:28px;box-shadow:0 8px 20px rgba(249,115,22,.35);transform:rotate(-2deg)}
+.brand-text .eyebrow{color:var(--amber)}
+.brand-text h1{margin:2px 0 0;font-size:27px;line-height:1;letter-spacing:.01em;color:#F4EFE6}
+.brand-text h1 span{color:var(--amber);font-style:italic;font-weight:400}
+.brand-text p{margin:3px 0 0;color:#C9C2B2;font-size:13px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.header-nav{border-top:1px solid rgba(255,255,255,.12)}
+.header-nav-inner{max-width:1280px;margin:0 auto;padding:8px 20px 10px;display:flex;gap:14px;align-items:center;overflow-x:auto;scrollbar-width:thin}
+.nav-label{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#A9A294;white-space:nowrap}
+
+/* ---------- BOTONES ---------- */
+.btn{background:var(--amber);color:#10141D;border:0;padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer;min-height:44px;font-family:var(--font-body);font-size:14.5px;box-shadow:0 6px 18px rgba(249,115,22,.28);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 10px 22px rgba(249,115,22,.35)}
+.btn2{background:var(--pill);color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:650;min-height:44px;font-family:var(--font-body);font-size:14px;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.btn2:hover{border-color:var(--amber);transform:translateY(-1px)}
+.btn-danger{color:var(--danger);border-color:var(--danger)}
+header .btn2{background:rgba(255,255,255,.07);color:#F4EFE6;border:1px solid rgba(255,255,255,.18)}
+header .btn2:hover{border-color:var(--amber);background:rgba(249,115,22,.16)}
+header .btn{box-shadow:none}
+
+/* ---------- MAIN / HERO ---------- */
+main{max-width:1280px;margin:0 auto;padding:22px 20px 30px;position:relative}
+.hero{display:flex;gap:20px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;padding:18px 4px 22px;border-bottom:1px solid var(--line)}
+.hero h2{margin:8px 0 8px;font-size:clamp(32px,4.6vw,54px);max-width:720px}
+.hero-copy{max-width:760px}
+.hero-copy .muted{font-size:15.5px;max-width:680px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:26px}
+.card h3{margin:0}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:1fr 1fr}
 .g3{grid-template-columns:1fr 1fr 1fr}
 @media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
-label{font-size:14px;font-weight:700;display:block;margin-top:12px}
-input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--ink);margin-top:4px;font-size:16px}
-textarea{min-height:72px;resize:vertical}
+
+/* ---------- FORM ---------- */
+label{font-size:13.5px;font-weight:700;display:block;margin-top:14px;letter-spacing:.01em}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--ink);margin-top:5px;font-size:15.5px;font-family:var(--font-body);transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(249,115,22,.18);outline:none}
+textarea{min-height:76px;resize:vertical}
 input[type=number]{font-weight:800}
-.btn{background:var(--orange);color:var(--on-accent);border:0;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer;min-height:44px}
-.btn2{background:var(--pill);color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:600;min-height:44px}
-.btn-danger{color:var(--danger);border-color:var(--danger)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700;min-height:44px}
-.tabs button[aria-pressed="true"]{background:var(--orange);color:var(--on-accent)}
-.cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
-.col-viendo{order:1}.col-visto{order:2}.col-quiero{order:3}.col-abandonado{order:4}
-@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.cols{grid-template-columns:1fr;display:flex;flex-direction:column}header{position:static;padding:8px 12px}header h1{font-size:18px}.col-quiero{order:1}.col-viendo{order:2}.col-visto{order:3}.col-abandonado{order:4}}
-.count{background:var(--blue);color:var(--on-accent);border-radius:999px;padding:2px 9px;font-size:12px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
-.item img{width:100%;aspect-ratio:2/3;height:auto;object-fit:cover;object-position:top;display:block;background:#FFE0B3}
-.item .noimg{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--blue);color:var(--on-accent);font-weight:900}
-.item-body{padding:12px}
-.item-body p{white-space:pre-wrap;word-break:break-word}
-.pill{display:inline-block;background:var(--pill);border:1px solid var(--line);padding:2px 8px;border-radius:999px;font-size:12px;margin:2px}
-.pill.orange{background:var(--orange-bg);color:var(--on-accent);border-color:var(--orange-bg)}
-.pill.blue{background:var(--blue-bg);color:var(--on-accent)}
-.pill.green{background:#DCFCE7;color:#101828}
-body.dark .pill.green,html.dark .pill.green{background:#14532D;color:#fff}
-.pill.red{background:#FEE2E2;color:#101828}
-details{margin-top:10px}
-summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0}
-.columna summary{list-style:none}
-.columna summary::-webkit-details-marker{display:none}
-.columna summary h3{display:inline}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0B1220;color:#fff;padding:12px 16px;border-radius:14px;font-weight:700;z-index:99;max-width:92%;text-align:center;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
-.hidden{display:none !important}.modal-backdrop.hidden,.aviso.hidden{display:none !important}
-.preview{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:10px;margin-top:6px;display:none;background:#eee}
-footer{max-width:1180px;margin:20px auto;padding:0 16px 30px;color:var(--muted);font-size:13px}
-.opcional{font-weight:400;color:var(--muted);font-size:12px}
-.badge-finde{background:var(--blue);color:var(--on-accent);padding:3px 8px;border-radius:999px;font-size:12px;font-weight:800}
-.resumen-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-@media(max-width:700px){.resumen-grid{grid-template-columns:1fr}}
-.stat{background:var(--pill);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.stat b{font-size:26px;display:block}
-.paste-zone{border:2px dashed var(--orange);border-radius:12px;padding:14px;margin-top:8px;text-align:center;cursor:pointer;background:var(--pill)}
-.bar{height:8px;background:#FFE0B3;border-radius:999px;overflow:hidden;margin:4px 0}
-body.dark .bar,html.dark .bar{background:#24314D}
-.bar-fill{height:100%;background:var(--orange-bg)}
-.bar-fill.blue{background:var(--blue-bg)}
-.compact-item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
-.compact-item img{width:56px;height:84px;object-fit:cover;object-position:top;border-radius:8px;flex-shrink:0}
-.compact-item .ci-title{font-weight:800;font-size:15px}
-.compact-item .ci-meta{font-size:13px;color:var(--muted)}
-.aviso{background:#FFF7ED;color:#101828;border:1px solid var(--orange);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-body.dark .aviso,html.dark .aviso{background:#1E2A44;color:#fff}
-.rating-box{background:var(--pill);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+input[type=range]{accent-color:var(--amber);padding:0}
+input[type=checkbox]{width:auto;accent-color:var(--amber)}
+.form-head{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.form-section{font-size:13px;font-family:var(--font-body);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-deep);margin:0 0 6px}
+html.dark .form-section{color:var(--amber)}
+.form-actions{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.rating-box{background:var(--pill);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.rating-box>b{font-family:var(--font-display);font-size:18px}
 .rating-slider{display:block;width:100%;margin-top:6px}
-.menu{position:relative}
-.menu-panel{position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:240px;z-index:20;display:none;box-shadow:0 8px 24px rgba(0,0,0,.15)}
-.menu-panel.open{display:block}
-.menu-panel button{width:100%;text-align:left;margin:2px 0}
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.bar-fill{height:100%;background:var(--amber)}
+.bar-fill.blue{background:var(--ink-2)} html.dark .bar-fill.blue{background:#8E8A7F}
+.paste-zone{border:2px dashed var(--amber);border-radius:14px;padding:16px;margin-top:8px;text-align:center;cursor:pointer;background:var(--pill)}
+.preview{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:12px;margin-top:8px;display:none;background:#eee}
+
+/* ---------- TOOLBAR / TABS ---------- */
+.toolbar{margin:18px 0 16px}
+.toolbar-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar-top h2{font-size:24px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.tabs button{border:1px solid transparent;background:transparent;color:#C9C2B2;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;min-height:40px;font-family:var(--font-body);white-space:nowrap;transition:background .15s ease,color .15s ease}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tabs button[aria-pressed="true"]{background:var(--amber);color:#10141D;box-shadow:0 4px 14px rgba(249,115,22,.3)}
+main .tabs button{color:var(--muted);border-color:var(--line);background:var(--card)}
+main .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)} html.dark main .tabs button[aria-pressed="true"]{background:var(--amber);color:#10141D}
+
+/* ---------- BOARD: editorial, póster protagonista ---------- */
+.cols{display:flex;flex-direction:column;gap:22px;margin-top:18px}
+.columna{padding:0;overflow:hidden}
+.columna summary{list-style:none;cursor:pointer;padding:20px 22px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.columna summary::-webkit-details-marker{display:none}
+.columna summary h3{display:inline;font-size:26px}
+.columna summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:14px}
+.columna[open] summary::after{content:"▴"}
+.col-sub{width:100%;margin:0;color:var(--muted);font-size:13.5px}
+.count{background:var(--amber-soft);color:var(--amber-deep);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
+html.dark .count{color:var(--amber)}
+.board-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:18px}
+.board-grid:empty{padding:18px}
+@media(max-width:640px){.board-grid{grid-template-columns:1fr;padding:14px}.header-inner{padding:12px}.brand-text h1{font-size:22px}.hero{padding-top:10px}}
+
+/* ---------- TARJETA ---------- */
+.item{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(249,115,22,.55)}
+.poster{position:relative;background:var(--ink-2);overflow:hidden}
+.poster img{width:100%;aspect-ratio:2/3;height:auto;object-fit:cover;object-position:top;display:block;transition:transform .35s ease}
+.item:hover .poster img{transform:scale(1.03)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(16,20,29,.72) 0%, rgba(16,20,29,.08) 38%, transparent 55%);pointer-events:none}
+.noimg{aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;font-size:64px;background:var(--ink-2);color:var(--amber);font-weight:900;font-family:var(--font-display)}
+.poster-top{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.poster-bottom{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.score-badge{background:#10141D;color:#F4EFE6;border:1px solid rgba(249,115,22,.6);border-radius:12px;padding:7px 10px;display:flex;gap:6px;align-items:baseline;line-height:1;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.score-badge b{font-size:22px;font-family:var(--font-display);color:var(--amber)}
+.score-badge span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9C2B2}
+.state-chip{background:var(--amber);color:#10141D;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.fav-badge{background:rgba(16,20,29,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800}
+.badge-finde{background:var(--amber);color:#10141D;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.item-body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.item-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.item-title{font-family:var(--font-display);font-size:23px;line-height:1.12;margin:0;letter-spacing:-.015em}
+.item-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;background:var(--pill);border:1px solid var(--line);padding:4px 9px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ink);margin:0}
+.pill.orange{background:var(--amber);color:#10141D;border-color:var(--amber);font-weight:800}
+.pill.blue{background:var(--surface);color:var(--muted);border-color:var(--line)}
+.pill.green{background:var(--amber-soft);color:var(--amber-deep);border-color:var(--line)}
+html.dark .pill.green{color:var(--amber)}
+.pill.red{background:#FDECEC;color:#7A1A14} html.dark .pill.red{background:#3A1F1D;color:#FFB4A8}
+.item-rating{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.diff-pos{color:var(--green);font-weight:800;font-size:13px}
+.diff-neg{color:var(--danger);font-weight:800;font-size:13px}
+.item-meta{font-size:13px;color:var(--muted);line-height:1.5}
+.item-body p{white-space:pre-wrap;word-break:break-word;margin:0}
+.card-more{border-top:1px solid var(--line);padding-top:2px;margin-top:2px}
+.card-more summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.card-more summary::-webkit-details-marker{display:none}
+.card-more summary::after{content:"+";font-size:18px;color:var(--amber-deep)}
+.card-more[open ] summary::after{content:"—"}
+.card-more-body{display:flex;flex-direction:column;gap:10px;padding-bottom:6px;font-size:14px}
+.card-more-body .muted{font-size:13.5px}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.btn-card-primary{background:var(--ink);color:var(--bg);border:0;padding:10px 15px;border-radius:999px;font-weight:750;cursor:pointer;min-height:40px;font-size:13.5px;transition:transform .15s ease,background .15s ease}
+html.dark .btn-card-primary{background:var(--amber);color:#10141D}
+.btn-card-primary:hover{transform:translateY(-1px)}
 .card-menu{position:relative;display:inline-block}
-.card-menu summary{list-style:none;padding:10px 14px;border:1px solid var(--line);background:var(--pill);border-radius:999px;font-weight:700;cursor:pointer}
+.card-menu summary{list-style:none;padding:10px 14px;border:1px solid var(--line);background:var(--pill);border-radius:999px;font-weight:700;cursor:pointer;font-size:13.5px}
 .card-menu summary::-webkit-details-marker{display:none}
-.card-menu-panel{position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:220px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.card-menu-panel{position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:230px;z-index:20;box-shadow:var(--shadow-lg)}
 .card-menu-panel button{width:100%;text-align:left;margin:2px 0}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
-.modal-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:480px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)}
-.diff-pos{color:var(--green);font-weight:800}
-.diff-neg{color:var(--danger);font-weight:800}
+
+/* ---------- COMPACTA ---------- */
+.compact-item{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.compact-item img{width:56px;height:84px;object-fit:cover;object-position:top;border-radius:8px;flex-shrink:0}
+.compact-item .ci-title{font-weight:800;font-size:16px;font-family:var(--font-display)}
+.compact-item .ci-meta{font-size:13px;color:var(--muted)}
+#listSingle{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+#listSingle:has(.compact-item){display:block}
+#listSingle .compact-item{margin-bottom:10px}
+
+/* ---------- AVISOS / RESUMEN / STATS ---------- */
+.aviso{background:var(--amber-soft);color:var(--ink);border:1px solid var(--amber);border-radius:14px;padding:13px 16px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#10141D;color:#F4EFE6;padding:13px 18px;border-radius:14px;font-weight:700;z-index:99;max-width:92%;text-align:center;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;box-shadow:var(--shadow-lg);border:1px solid rgba(249,115,22,.4)}
+.toast .btn2{background:var(--amber);color:#10141D;border-color:var(--amber)}
+.hidden{display:none !important}
+.modal-backdrop.hidden,.aviso.hidden{display:none !important}
+.resumen-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.resumen-grid{grid-template-columns:1fr 1fr}}
+.stat{background:var(--pill);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:30px;display:block;font-family:var(--font-display);color:var(--ink)}
 .chart-bar{display:flex;gap:6px;align-items:end;height:90px;margin:10px 0}
-.chart-bar div{flex:1;background:var(--blue-bg);border-radius:6px 6px 0 0;min-height:4px;text-align:center;font-size:11px;color:var(--on-accent)}
+.chart-bar div{flex:1;background:var(--amber);border-radius:6px 6px 0 0;min-height:4px;text-align:center;font-size:11px;color:#10141D;font-weight:700}
 .tmdb-opt{display:flex;gap:10px;align-items:flex-start;background:var(--pill);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;text-align:left;width:100%;cursor:pointer;color:var(--ink)}
 .tmdb-opt img{width:56px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;flex-shrink:0}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0}
+footer{max-width:1280px;margin:10px auto;padding:0 20px 36px;color:var(--muted);font-size:13px;line-height:1.6}
+footer a{color:inherit}
+
+/* ---------- MODALES ---------- */
+.menu{position:relative}
+.menu-panel{position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:260px;z-index:40;display:none;box-shadow:var(--shadow-lg)}
+.menu-panel.open{display:block}
+.menu-panel button{width:100%;text-align:left;margin:2px 0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,12,18,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:500px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow-lg)}
+.modal-card h3{font-size:24px;margin:0 0 8px}
+.modal-card .muted{font-size:14px}
+@media(max-width:640px){header{position:static}.header-nav-inner{padding-left:16px}.brand-mark{width:44px;height:44px;flex-basis:44px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none !important} html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
-<header><div><h1>🍿 POCHOCLO <span>Y PLAY</span></h1><p>Qué veo, qué vi, qué quiero ver</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn2" id="btnDark">☀️ Modo claro</button><button class="btn2" id="btnVista">☰ Vista compacta</button>
-<div class="menu"><button class="btn2" id="btnMas" aria-haspopup="true" aria-expanded="false">⋯ Más</button><div class="menu-panel" id="menuMas" role="menu">
-<button class="btn2" role="menuitem" data-action="copiar" data-tipo="quiero">📋 Copiar Quiero ver</button>
-<button class="btn2" role="menuitem" data-action="copiar" data-tipo="visto">📋 Copiar Ya vi</button>
-<button class="btn2" role="menuitem" data-action="copiar" data-tipo="viendo">📋 Copiar Estoy viendo</button>
-<button class="btn2" role="menuitem" data-action="exportar">⬇ Exportar JSON (con imágenes)</button>
-<button class="btn2" role="menuitem" data-action="exportar-csv">⬇ Exportar CSV</button>
-<button class="btn2" role="menuitem" data-action="exportar-ics">📅 Exportar Planificados (.ics)</button>
-<button class="btn2" role="menuitem" data-action="importar-click">⬆ Importar</button>
-<button class="btn2" role="menuitem" data-action="elegir-carpeta-sync">🗂 Elegir carpeta de respaldo (sincronización local)</button>
-<button class="btn2" role="menuitem" data-action="sync-ahora">🔄 Guardar respaldo en carpeta ahora</button>
-<button class="btn2" role="menuitem" data-action="resumen">📊 Ver / Ocultar Resumen</button>
-<button class="btn2" role="menuitem" data-action="test">🧪 Ejecutar tests</button>
-<div style="height:1px;background:var(--line);margin:8px 2px"></div>
-<button class="btn2 btn-danger" role="menuitem" data-action="borrar-todo">🗑 Borrar todo</button>
-</div></div>
-<button class="btn2" id="btnAyuda" type="button">❓ Cómo se usa</button><button class="btn" id="btnAgregar">＋ Agregar contenido</button></div></header>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🍿</div>
+      <div class="brand-text">
+        <span class="eyebrow">Videoteca personal</span>
+        <h1>POCHOCLO <span>Y PLAY</span></h1>
+        <p>Qué veo, qué vi, qué quiero ver</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn2" id="btnDark">☀️ Modo claro</button>
+      <button class="btn2" id="btnVista">☰ Vista compacta</button>
+      <button class="btn2" id="btnAyuda" type="button">❓ Cómo se usa</button>
+      <div class="menu"><button class="btn2" id="btnMas" aria-haspopup="true" aria-expanded="false">⋯ Más</button><div class="menu-panel" id="menuMas" role="menu">
+        <button class="btn2" role="menuitem" data-action="copiar" data-tipo="quiero">📋 Copiar Quiero ver</button>
+        <button class="btn2" role="menuitem" data-action="copiar" data-tipo="visto">📋 Copiar Ya vi</button>
+        <button class="btn2" role="menuitem" data-action="copiar" data-tipo="viendo">📋 Copiar Estoy viendo</button>
+        <button class="btn2" role="menuitem" data-action="exportar">⬇ Exportar JSON (con imágenes)</button>
+        <button class="btn2" role="menuitem" data-action="exportar-csv">⬇ Exportar CSV</button>
+        <button class="btn2" role="menuitem" data-action="exportar-ics">📅 Exportar Planificados (.ics)</button>
+        <button class="btn2" role="menuitem" data-action="importar-click">⬆ Importar</button>
+        <button class="btn2" role="menuitem" data-action="elegir-carpeta-sync">🗂 Elegir carpeta de respaldo (sincronización local)</button>
+        <button class="btn2" role="menuitem" data-action="sync-ahora">🔄 Guardar respaldo en carpeta ahora</button>
+        <button class="btn2" role="menuitem" data-action="resumen">📊 Ver / Ocultar Resumen</button>
+        <button class="btn2" role="menuitem" data-action="test">🧪 Ejecutar tests</button>
+        <div style="height:1px;background:var(--line);margin:8px 2px"></div>
+        <button class="btn2 btn-danger" role="menuitem" data-action="borrar-todo">🗑 Borrar todo</button>
+      </div></div>
+      <button class="btn" id="btnAgregar">＋ Agregar contenido</button>
+    </div>
+  </div>
+  <div class="header-nav"><div class="header-nav-inner"><span class="nav-label">Mi lista</span><div class="tabs" role="group" aria-label="Filtrar por estado" id="tabs"></div></div></div>
+</header>
 <main>
-<div id="backupAviso" class="aviso hidden"><span id="backupTexto"></span><button class="btn" id="btnExportarAviso" data-action="exportar" style="padding:8px 14px">⬇ Exportar ahora</button><button class="btn hidden" id="btnRestaurarUndo" data-action="restaurar-undo" style="padding:8px 14px">↩ Restaurar última lista</button></div>
-<div id="ayudaVacia" class="card hidden" style="margin-bottom:14px;border:2px dashed var(--orange)"><h2>¿No ves tu lista anterior? No se borró</h2><p>Cada archivo que descargás tiene su propio guardado. Si abrís un archivo nuevo, arranca vacío aunque el viejo siga con tus datos.</p><ol><li>Abrí el archivo viejo (<b>Pochoclo_y_play_4.html</b>).</li><li>Ahí: <b>⋯ Más → Exportar JSON</b> y guardá el archivo.</li><li>Volvé acá: <b>⋯ Más → Importar → Combinar</b> y elegí ese JSON.</li><li>A partir de ahora, usá <b>siempre este mismo archivo</b> en el mismo lugar. No abras cada versión como archivo nuevo.</li></ol><button class="btn" type="button" onclick="document.getElementById('formCard').classList.remove('hidden');document.getElementById('titulo').focus()">＋ Agregar mi primer contenido</button></div>
-<div id="testResultados" class="card hidden" style="margin-bottom:14px"><h2>Tests</h2><div id="testDetalle"></div></div>
-<div id="formCard" class="card hidden"><h2 id="formTitulo">Agregar contenido <span class="opcional">— todo es opcional</span></h2><p class="muted">Podés guardar solo título, solo link, solo nota o solo imagen.</p>
-<div class="grid g2"><div>
-<label for="titulo">Título / Contenido</label><input id="titulo" placeholder="Título" autocomplete="off">
-<label for="tipo">Tipo</label><select id="tipo"></select>
-<label for="canal">Canal / Creador</label><input id="canal" placeholder="Canal o creador">
-<label for="estado">Estado</label><select id="estado"></select>
-<div class="rating-box"><b>Calificaciones 0 a 10</b>
-<div class="rating-wrap"><label for="ratingPersonal">Mi calificación (Yo)</label><input id="ratingPersonal" type="number" min="0" max="10" step="0.1" placeholder="Ej: 7.8"><input id="sliderPersonal" class="rating-slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Mi calificación, slider de 0 a 10"><div class="bar"><div class="bar-fill" id="barPersonal" style="width:0%"></div></div></div>
-<div class="rating-wrap"><label for="ratingGeneral">Calificación web (Web)</label><input id="ratingGeneral" type="number" min="0" max="10" step="0.1" placeholder="Ej: 8.4"><input id="sliderGeneral" class="rating-slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Calificación web, slider de 0 a 10"><div class="bar"><div class="bar-fill blue" id="barGeneral" style="width:0%"></div></div></div>
-<label for="fuenteGeneral">Fuente de la calificación web</label><select id="fuenteGeneral"></select>
-<label for="fuenteValor">Valor original en esa fuente <span class="opcional">(se normaliza a /10, salvo Rotten Tomatoes)</span></label><input id="fuenteValor" type="number" step="0.01" placeholder="Ej: 82 si es /100, 4.2 si es /5">
-<p class="muted" id="fuenteNormalizada"></p><p class="muted">Si ya escribiste una calificación web manual, el valor de la fuente no la pisa. Rotten Tomatoes es % de críticas positivas, no una nota promedio: no se convierte a /10 ni entra en la diferencia Δ.</p></div>
-<label for="plataforma">¿Dónde está disponible?</label><select id="plataforma"></select>
-<div id="otroSitioBox" class="hidden"><label for="otroSitio">Nombre del sitio</label><input id="otroSitio" placeholder="Nombre del sitio"></div>
-<label for="link">Link donde verlo</label><input id="link" placeholder="Link de YouTube o cualquier sitio" inputmode="url">
-<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="btn2" type="button" data-action="youtube">Traer datos de YouTube</button><span class="muted" id="ytMsg"></span></div>
-<label for="progreso">Progreso texto</label><input id="progreso" placeholder="Ej: Min 12:30, Me falta el final">
-<div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><div style="flex:1"><label for="temporada">Temporada</label><input id="temporada" type="number" min="1" step="1"></div><div style="flex:1"><label for="capitulo">Capítulo</label><input id="capitulo" type="number" min="1" step="1"></div><button class="btn2" type="button" data-action="cap-mas">+1 capítulo</button></div>
-<label for="duracion">Duración</label><input id="duracion" placeholder="Ej: 1h 45m">
-</div><div>
-<label>Imagen — pegala, subila o poné link</label>
-<div id="pasteZone" class="paste-zone" tabindex="0" role="button" aria-label="Pegar imagen copiada"><b>Pegar imagen acá</b><br><span class="muted">Copiá una imagen, vení acá y pegá con <b>Ctrl+V</b>. O presioná Enter / Espacio.</span><br><button class="btn2" type="button" data-action="pegar-portapapeles" style="margin-top:8px">Intentar pegar desde portapapeles</button></div>
-<label for="imgFile">Subir imagen</label><input type="file" id="imgFile" accept="image/*"><img id="imgPreview" class="preview" alt="Vista previa" referrerpolicy="no-referrer" loading="lazy">
-<label for="imgUrl">O pegá un link de imagen</label><input id="imgUrl" placeholder="Link de imagen" inputmode="url">
-<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="btn2" type="button" data-action="quitar-imagen">Quitar imagen</button></div>
-<p class="muted">Las imágenes se comprimen (máx 480px, calidad 0.72) y se guardan en IndexedDB. Pedimos persistencia para que el navegador no las borre.</p>
-<label for="notas">Notas</label><textarea id="notas" placeholder="Qué te provocó, por qué lo querés ver..."></textarea>
-<details><summary>Más (todo opcional)</summary>
-<label for="recomendadoPor">¿Quién te lo recomendó?</label><input id="recomendadoPor">
-<label for="conQuien">¿Con quién?</label><select id="conQuien"></select>
-<label for="recomienda">¿Lo recomendarías?</label><select id="recomienda"></select>
-<label for="etiquetas">Etiquetas múltiples <span class="opcional">(separadas por coma; el género viejo ya quedó fusionado acá)</span></label><input id="etiquetas" placeholder="Ej: Drama, True crime, Basada en hechos reales">
-<label for="fecha">Fecha en que lo viste</label><input id="fecha" type="date">
-<label for="fechaAgregado">Fecha de agregado</label><input id="fechaAgregado" type="date">
-<label><input type="checkbox" id="favorita" style="width:auto"> Marcar como favorita</label>
-<label for="recordatorio">Planificado para <span class="opcional">— no envía notificaciones, es una fecha para organizarte</span></label><select id="recordatorio"></select>
-<div id="fechaRecBox" class="hidden"><label for="fechaRec">Fecha de lo planificado</label><input id="fechaRec" type="date"></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn2" type="button" data-action="exportar-ics">📅 Exportar Planificados (.ics)</button><span class="muted">Descarga un archivo de calendario con tus fechas planificadas.</span></div>
-<label for="rewatch">Reseñas por rewatch <span class="opcional">(una por línea: fecha - nota - comentario)</span></label><textarea id="rewatch" placeholder="2026-01-05 - 8 - Lo vi de nuevo, mejor que la primera"></textarea>
-<label for="tmdbKey">Clave TMDB <span class="opcional">(opcional, queda solo en este navegador)</span></label><input id="tmdbKey" placeholder="Tu clave de TMDB">
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn2" type="button" data-action="tmdb">Buscar en TMDB</button><span class="muted" id="tmdbMsg"></span></div>
-<label for="prioridad">Prioridad en Quiero ver</label><input id="prioridad" type="number" min="1" step="1" value="99">
-</details></div></div>
-<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-action="guardar">Guardar contenido</button><button class="btn2" data-action="guardar-otro">Guardar y agregar otro</button><button class="btn2" data-action="limpiar">Limpiar formulario</button><button class="btn2" data-action="cerrar-form">Cerrar</button></div>
-<p class="muted" id="formAviso" role="status"></p><p class="muted">Enter guarda (salvo en las notas). Al marcar “Ya vi” desde una tarjeta se abre una calificación rápida.</p></div>
-<div class="card" style="margin-top:14px"><h2>Planificado para ver pronto</h2><p class="muted">Solo se muestra si está en “Quiero ver” o “Estoy viendo” y tiene fecha planificada. Al pasar a “Ya vi” o a “Estoy viendo” se limpia lo planificado.</p><div id="listaFinde"></div></div>
-<div class="tabs" role="group" aria-label="Filtrar por estado" id="tabs"></div>
-<div class="grid g3"><label>Buscar<input id="buscar" placeholder="Buscar por título, nota, canal, plataforma, etiqueta..." autocomplete="off"></label><label>Tipo<select id="fTipo"></select></label><label>Plataforma<select id="fPlat"></select></label></div>
-<div class="grid g3" style="margin-top:10px"><label>Ordenar<select id="orden"><option value="recientes">Más recientes primero</option><option value="titulo">Título A-Z</option><option value="rating">Mi calificación (mayor primero)</option><option value="fecha">Fecha visto (más reciente)</option><option value="recordatorio">Planificado más próximo</option><option value="prioridad">Prioridad en Quiero ver</option></select></label>
-<button class="btn2" data-action="sorprendeme">🎲 Sorprendeme (según tiempo disponible)</button>
-<select id="tiempoDisponible" aria-label="Tiempo disponible"><option value="">Cualquier tiempo</option><option value="15">Hasta 15 min</option><option value="30">Hasta 30 min</option><option value="60">Hasta 60 min</option><option value="120">Hasta 2 h</option></select></div>
-<p class="muted" id="sorpresaMsg" role="status"></p>
-<input type="file" id="fileImp" accept=".json,application/json" class="hidden">
-<div id="resumenBox" class="card hidden" style="margin-bottom:14px"><h2>Resumen <span class="opcional">— histórico total + este año</span></h2><p class="muted">“Vistos” es el total histórico. “Vistos en <span id="resumenAnio"></span>” y “Este mes” son recortes de ese total.</p><div class="resumen-grid" id="resumenStats"></div><div id="resumenDetalle" style="margin-top:12px"></div><div id="resumenCharts" style="margin-top:12px"></div></div>
-<div id="singleList" class="hidden"><div class="card"><p class="muted">Estás viendo solo una parte. <button class="btn2" type="button" data-action="filtro" data-f="todos">Ver todo (4 columnas)</button></p><h3 id="singleTitulo">Lista</h3><div id="listSingle"></div><div id="singleMas"></div></div></div>
-<div class="cols" id="colsBoard">
-<div class="col-quiero"><details class="columna card" open><summary><h3>Quiero ver <span class="count" id="cQuiero">0</span></h3></summary><div id="listQuiero"></div><div id="masQuiero"></div></details></div>
-<div class="col-viendo"><details class="columna card" open><summary><h3>Estoy viendo <span class="count" id="cViendo">0</span></h3></summary><div id="listViendo"></div><div id="masViendo"></div></details></div>
-<div class="col-visto"><details class="columna card" open><summary><h3>Ya vi <span class="count" id="cVisto">0</span></h3></summary><div id="listVisto"></div><div id="masVisto"></div></details></div>
-<div class="col-abandonado"><details class="columna card" open><summary><h3>Abandoné <span class="count" id="cAbandonado">0</span></h3></summary><div id="listAbandonado"></div><div id="masAbandonado"></div></details></div>
-</div>
-<div class="card" style="margin-top:14px"><details><summary>Personalizar tipos y plataformas</summary><p class="muted">Agregá tus propios tipos y plataformas. Quedan guardados en este navegador y se usan en el formulario y en los filtros.</p><div class="grid g2"><div><label for="nuevoTipo">Nuevo tipo</label><input id="nuevoTipo" placeholder="Ej: Corto"><button class="btn2" type="button" data-action="agregar-tipo" style="margin-top:8px">Agregar tipo</button><div id="listaTiposCustom" style="margin-top:8px"></div></div><div><label for="nuevaPlataforma">Nueva plataforma</label><input id="nuevaPlataforma" placeholder="Ej: Apple TV+"><button class="btn2" type="button" data-action="agregar-plataforma" style="margin-top:8px">Agregar plataforma</button><div id="listaPlataformasCustom" style="margin-top:8px"></div></div></div></details></div>
+  <section class="hero" aria-label="Tu videoteca">
+    <div class="hero-copy">
+      <span class="eyebrow">Cinematic Editorial — Tu sala, tus reglas</span>
+      <h2>Esta noche,<br>¿qué vemos?</h2>
+      <p class="muted">Tu videoteca en una sola mirada: lo que querés ver, lo que estás viendo y lo que ya te dejó huella. El póster manda, la ficha acompaña.</p>
+    </div>
+    <div class="hero-actions">
+      <a href="#colsBoard" class="btn2" style="text-decoration:none;display:inline-flex;align-items:center">Ver mi lista ↓</a>
+      <button class="btn2" type="button" data-action="resumen">📊 Ver resumen</button>
+    </div>
+  </section>
+
+  <div id="backupAviso" class="aviso hidden"><span id="backupTexto"></span><button class="btn" id="btnExportarAviso" data-action="exportar" style="padding:8px 14px">⬇ Exportar ahora</button><button class="btn hidden" id="btnRestaurarUndo" data-action="restaurar-undo" style="padding:8px 14px">↩ Restaurar última lista</button></div>
+  <div id="ayudaVacia" class="card hidden" style="margin-bottom:14px;border:2px dashed var(--amber)"><h2>¿No ves tu lista anterior? No se borró</h2><p>Cada archivo que descargás tiene su propio guardado. Si abrís un archivo nuevo, arranca vacío aunque el viejo siga con tus datos.</p><ol><li>Abrí el archivo viejo (<b>Pochoclo_y_play_4.html</b>).</li><li>Ahí: <b>⋯ Más → Exportar JSON</b> y guardá el archivo.</li><li>Volvé acá: <b>⋯ Más → Importar → Combinar</b> y elegí ese JSON.</li><li>A partir de ahora, usá <b>siempre este mismo archivo</b> en el mismo lugar. No abras cada versión como archivo nuevo.</li></ol><button class="btn" type="button" onclick="document.getElementById('formCard').classList.remove('hidden');document.getElementById('titulo').focus()">＋ Agregar mi primer contenido</button></div>
+  <div id="testResultados" class="card hidden" style="margin-bottom:14px"><h2>Tests</h2><div id="testDetalle"></div></div>
+
+  <section class="card toolbar" aria-label="Buscar y filtrar">
+    <div class="toolbar-top"><div><h2>Explorar</h2><p class="muted" style="margin:0">Buscá por título, nota, canal, plataforma o etiqueta.</p></div><span class="pill">Filtros · Orden · Sorpresa</span></div>
+    <div class="grid g3"><label>Buscar<input id="buscar" placeholder="Buscar por título, nota, canal, plataforma, etiqueta..." autocomplete="off"></label><label>Tipo<select id="fTipo"></select></label><label>Plataforma<select id="fPlat"></select></label></div>
+    <div class="grid g3" style="margin-top:6px"><label>Ordenar<select id="orden"><option value="recientes">Más recientes primero</option><option value="titulo">Título A-Z</option><option value="rating">Mi calificación (mayor primero)</option><option value="fecha">Fecha visto (más reciente)</option><option value="recordatorio">Planificado más próximo</option><option value="prioridad">Prioridad en Quiero ver</option></select></label>
+    <label>Tiempo disponible<select id="tiempoDisponible" aria-label="Tiempo disponible"><option value="">Cualquier tiempo</option><option value="15">Hasta 15 min</option><option value="30">Hasta 30 min</option><option value="60">Hasta 60 min</option><option value="120">Hasta 2 h</option></select></label>
+    <div><label style="visibility:hidden" aria-hidden="true">Sorpresa</label><button class="btn2" data-action="sorprendeme" style="width:100%">🎲 Sorprendeme (según tiempo disponible)</button></div></div>
+    <p class="muted" id="sorpresaMsg" role="status" style="margin:10px 0 0"></p>
+  </section>
+
+  <div id="formCard" class="card hidden">
+    <div class="form-head"><h2 id="formTitulo">Agregar contenido <span class="opcional">— todo es opcional</span></h2><p class="muted" style="margin:0">Podés guardar solo título, solo link, solo nota o solo imagen.</p></div>
+    <div class="grid g2"><div>
+      <h3 class="form-section">01 · Qué es</h3>
+      <label for="titulo">Título / Contenido</label><input id="titulo" placeholder="Título" autocomplete="off">
+      <label for="tipo">Tipo</label><select id="tipo"></select>
+      <label for="canal">Canal / Creador</label><input id="canal" placeholder="Canal o creador">
+      <label for="estado">Estado</label><select id="estado"></select>
+      <div class="rating-box"><b>Calificaciones 0 a 10</b>
+      <div class="rating-wrap"><label for="ratingPersonal">Mi calificación (Yo)</label><input id="ratingPersonal" type="number" min="0" max="10" step="0.1" placeholder="Ej: 7.8"><input id="sliderPersonal" class="rating-slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Mi calificación, slider de 0 a 10"><div class="bar"><div class="bar-fill" id="barPersonal" style="width:0%"></div></div></div>
+      <div class="rating-wrap"><label for="ratingGeneral">Calificación web (Web)</label><input id="ratingGeneral" type="number" min="0" max="10" step="0.1" placeholder="Ej: 8.4"><input id="sliderGeneral" class="rating-slider" type="range" min="0" max="10" step="0.1" value="0" aria-label="Calificación web, slider de 0 a 10"><div class="bar"><div class="bar-fill blue" id="barGeneral" style="width:0%"></div></div></div>
+      <label for="fuenteGeneral">Fuente de la calificación web</label><select id="fuenteGeneral"></select>
+      <label for="fuenteValor">Valor original en esa fuente <span class="opcional">(se normaliza a /10, salvo Rotten Tomatoes)</span></label><input id="fuenteValor" type="number" step="0.01" placeholder="Ej: 82 si es /100, 4.2 si es /5">
+      <p class="muted" id="fuenteNormalizada"></p><p class="muted">Si ya escribiste una calificación web manual, el valor de la fuente no la pisa. Rotten Tomatoes es % de críticas positivas, no una nota promedio: no se convierte a /10 ni entra en la diferencia Δ.</p></div>
+      <label for="plataforma">¿Dónde está disponible?</label><select id="plataforma"></select>
+      <div id="otroSitioBox" class="hidden"><label for="otroSitio">Nombre del sitio</label><input id="otroSitio" placeholder="Nombre del sitio"></div>
+      <label for="link">Link donde verlo</label><input id="link" placeholder="Link de YouTube o cualquier sitio" inputmode="url">
+      <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="btn2" type="button" data-action="youtube">Traer datos de YouTube</button><span class="muted" id="ytMsg"></span></div>
+      <label for="progreso">Progreso texto</label><input id="progreso" placeholder="Ej: Min 12:30, Me falta el final">
+      <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><div style="flex:1"><label for="temporada">Temporada</label><input id="temporada" type="number" min="1" step="1"></div><div style="flex:1"><label for="capitulo">Capítulo</label><input id="capitulo" type="number" min="1" step="1"></div><button class="btn2" type="button" data-action="cap-mas">+1 capítulo</button></div>
+      <label for="duracion">Duración</label><input id="duracion" placeholder="Ej: 1h 45m">
+    </div><div>
+      <h3 class="form-section">02 · Imagen y notas</h3>
+      <label>Imagen — pegala, subila o poné link</label>
+      <div id="pasteZone" class="paste-zone" tabindex="0" role="button" aria-label="Pegar imagen copiada"><b>Pegar imagen acá</b><br><span class="muted">Copiá una imagen, vení acá y pegá con <b>Ctrl+V</b>. O presioná Enter / Espacio.</span><br><button class="btn2" type="button" data-action="pegar-portapapeles" style="margin-top:8px">Intentar pegar desde portapapeles</button></div>
+      <label for="imgFile">Subir imagen</label><input type="file" id="imgFile" accept="image/*"><img id="imgPreview" class="preview" alt="Vista previa" referrerpolicy="no-referrer" loading="lazy">
+      <label for="imgUrl">O pegá un link de imagen</label><input id="imgUrl" placeholder="Link de imagen" inputmode="url">
+      <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="btn2" type="button" data-action="quitar-imagen">Quitar imagen</button></div>
+      <p class="muted">Las imágenes se comprimen (máx 480px, calidad 0.72) y se guardan en IndexedDB. Pedimos persistencia para que el navegador no las borre.</p>
+      <label for="notas">Notas</label><textarea id="notas" placeholder="Qué te provocó, por qué lo querés ver..."></textarea>
+      <details><summary>Más (todo opcional)</summary>
+      <label for="recomendadoPor">¿Quién te lo recomendó?</label><input id="recomendadoPor">
+      <label for="conQuien">¿Con quién?</label><select id="conQuien"></select>
+      <label for="recomienda">¿Lo recomendarías?</label><select id="recomienda"></select>
+      <label for="etiquetas">Etiquetas múltiples <span class="opcional">(separadas por coma; el género viejo ya quedó fusionado acá)</span></label><input id="etiquetas" placeholder="Ej: Drama, True crime, Basada en hechos reales">
+      <label for="fecha">Fecha en que lo viste</label><input id="fecha" type="date">
+      <label for="fechaAgregado">Fecha de agregado</label><input id="fechaAgregado" type="date">
+      <label><input type="checkbox" id="favorita" style="width:auto"> Marcar como favorita</label>
+      <label for="recordatorio">Planificado para <span class="opcional">— no envía notificaciones, es una fecha para organizarte</span></label><select id="recordatorio"></select>
+      <div id="fechaRecBox" class="hidden"><label for="fechaRec">Fecha de lo planificado</label><input id="fechaRec" type="date"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn2" type="button" data-action="exportar-ics">📅 Exportar Planificados (.ics)</button><span class="muted">Descarga un archivo de calendario con tus fechas planificadas.</span></div>
+      <label for="rewatch">Reseñas por rewatch <span class="opcional">(una por línea: fecha - nota - comentario)</span></label><textarea id="rewatch" placeholder="2026-01-05 - 8 - Lo vi de nuevo, mejor que la primera"></textarea>
+      <label for="tmdbKey">Clave TMDB <span class="opcional">(opcional, queda solo en este navegador)</span></label><input id="tmdbKey" placeholder="Tu clave de TMDB">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn2" type="button" data-action="tmdb">Buscar en TMDB</button><span class="muted" id="tmdbMsg"></span></div>
+      <label for="prioridad">Prioridad en Quiero ver</label><input id="prioridad" type="number" min="1" step="1" value="99">
+      </details></div></div>
+    <div class="form-actions"><button class="btn" data-action="guardar">Guardar contenido</button><button class="btn2" data-action="guardar-otro">Guardar y agregar otro</button><button class="btn2" data-action="limpiar">Limpiar formulario</button><button class="btn2" data-action="cerrar-form">Cerrar</button></div>
+    <p class="muted" id="formAviso" role="status"></p><p class="muted">Enter guarda (salvo en las notas). Al marcar “Ya vi” desde una tarjeta se abre una calificación rápida.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px"><h2>Planificado para ver pronto</h2><p class="muted">Solo se muestra si está en “Quiero ver” o “Estoy viendo” y tiene fecha planificada. Al pasar a “Ya vi” o a “Estoy viendo” se limpia lo planificado.</p><div id="listaFinde"></div></div>
+  <input type="file" id="fileImp" accept=".json,application/json" class="hidden">
+  <div id="resumenBox" class="card hidden" style="margin-bottom:14px;margin-top:14px"><h2>Resumen <span class="opcional">— histórico total + este año</span></h2><p class="muted">“Vistos” es el total histórico. “Vistos en <span id="resumenAnio"></span>” y “Este mes” son recortes de ese total.</p><div class="resumen-grid" id="resumenStats"></div><div id="resumenDetalle" style="margin-top:12px"></div><div id="resumenCharts" style="margin-top:12px"></div></div>
+  <div id="singleList" class="hidden"><div class="card"><p class="muted">Estás viendo solo una parte. <button class="btn2" type="button" data-action="filtro" data-f="todos">Ver todo (4 columnas)</button></p><h3 id="singleTitulo">Lista</h3><div id="listSingle"></div><div id="singleMas"></div></div></div>
+  <div class="cols" id="colsBoard">
+    <div class="col-quiero"><details class="columna card" open><summary><h3>Quiero ver <span class="count" id="cQuiero">0</span></h3><p class="col-sub">La cola. Lo que espera su noche.</p></summary><div id="listQuiero" class="board-grid"></div><div id="masQuiero" style="padding:0 18px 18px"></div></details></div>
+    <div class="col-viendo"><details class="columna card" open><summary><h3>Estoy viendo <span class="count" id="cViendo">0</span></h3><p class="col-sub">A medias, en curso, con el pochoclo a mano.</p></summary><div id="listViendo" class="board-grid"></div><div id="masViendo" style="padding:0 18px 18px"></div></details></div>
+    <div class="col-visto"><details class="columna card" open><summary><h3>Ya vi <span class="count" id="cVisto">0</span></h3><p class="col-sub">Lo visto, con tu nota al frente.</p></summary><div id="listVisto" class="board-grid"></div><div id="masVisto" style="padding:0 18px 18px"></div></details></div>
+    <div class="col-abandonado"><details class="columna card" open><summary><h3>Abandoné <span class="count" id="cAbandonado">0</span></h3><p class="col-sub">No era para vos. También cuenta.</p></summary><div id="listAbandonado" class="board-grid"></div><div id="masAbandonado" style="padding:0 18px 18px"></div></details></div>
+  </div>
+  <div class="card" style="margin-top:14px"><details><summary>Personalizar tipos y plataformas</summary><p class="muted">Agregá tus propios tipos y plataformas. Quedan guardados en este navegador y se usan en el formulario y en los filtros.</p><div class="grid g2"><div><label for="nuevoTipo">Nuevo tipo</label><input id="nuevoTipo" placeholder="Ej: Corto"><button class="btn2" type="button" data-action="agregar-tipo" style="margin-top:8px">Agregar tipo</button><div id="listaTiposCustom" style="margin-top:8px"></div></div><div><label for="nuevaPlataforma">Nueva plataforma</label><input id="nuevaPlataforma" placeholder="Ej: Apple TV+"><button class="btn2" type="button" data-action="agregar-plataforma" style="margin-top:8px">Agregar plataforma</button><div id="listaPlataformasCustom" style="margin-top:8px"></div></div></div></details></div>
 </main>
 <footer>🍿 Pochoclo y play — Datos en este navegador. Imágenes en IndexedDB. El export JSON incluye las imágenes. Versión de esquema: <span id="schemaVer"></span><br>Sincronización: podés elegir una carpeta de respaldo en una carpeta sincronizada (Drive, Dropbox, iCloud) con “Elegir carpeta de respaldo”. Drive por API o un backend liviano (Supabase/Firebase) quedan como paso siguiente y necesitan claves propias.<br>Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB. Datos de TMDB: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">themoviedb.org</a>.</footer>
 <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitulo"><div class="modal-card"><h3 id="importModalTitulo" style="margin-top:0">¿Cómo importar?</h3><p class="muted">Elegí qué hacer con el archivo. Cancelar no cambia nada. Antes de reemplazar se guarda una instantánea automática.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnImportCombinar">Combinar</button><button class="btn2" id="btnImportReemplazar">Reemplazar todo</button><button class="btn2" id="btnImportCancelar">Cancelar</button></div><p class="muted">Combinar suma sin duplicar por id. Reemplazar borra la lista actual (podés deshacerla después).</p></div></div>
 <div id="borrarModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="borrarModalTitulo"><div class="modal-card"><h3 id="borrarModalTitulo" style="margin-top:0">¿Borrar todo?</h3><p class="muted">Se guarda una instantánea automática antes de borrar. Podés deshacer con el botón Deshacer que aparece abajo.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-danger" id="btnConfirmarBorrar" type="button" data-action="confirmar-borrar">Borrar todo</button><button class="btn2" id="btnCancelarBorrar" type="button" data-action="cancelar-borrar">Cancelar</button></div></div></div>
 <div id="tmdbModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tmdbModalTitulo"><div class="modal-card"><h3 id="tmdbModalTitulo" style="margin-top:0">Elegí en TMDB</h3><p class="muted">Se excluyen personas. Elegí uno de los primeros 5 resultados.</p><div id="tmdbOpciones"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn2" data-action="cerrar-tmdb">Cancelar</button></div></div></div>
 <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitulo"><div class="modal-card"><h3 id="qrModalTitulo" style="margin-top:0">¿Cómo estuvo?</h3><p class="muted">Calificación rápida al marcar “Ya vi”.</p><label for="qrRating">Tu calificación (0 a 10)</label><input id="qrRating" type="number" min="0" max="10" step="0.1" placeholder="Ej: 8"><label for="qrFecha">Fecha en que lo viste</label><input id="qrFecha" type="date"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-action="qr-guardar">Guardar calificación y marcar Ya vi</button><button class="btn2" data-action="qr-saltar">Saltar (marcar sin nota)</button><button class="btn2" data-action="qr-cancelar">Cancelar</button></div></div></div>
-<div id="ayudaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ayudaModalTitulo"><div class="modal-card"><h3 id="ayudaModalTitulo" style="margin-top:0">Cómo se usa Pochoclo y play</h3><ol><li><b>Agregar:</b> tocá <b>＋ Agregar contenido</b>, escribí título (o link, o nota, o imagen) y <b>Guardar contenido</b>. Todo es opcional, pero necesitás al menos una de esas 4 cosas.</li><li><b>Ver tus listas:</b> abajo tenés 4 columnas: Quiero ver / Estoy viendo / Ya vi / Abandoné. Si tocaste un filtro (ej: “Quiero ver”) y ves una sola columna, tocá <b>Todos</b> para volver a las 4.</li><li><b>Editar / Eliminar / Mover:</b> cada tarjeta tiene un botón principal (ej: “Estoy viendo”) y un botón <b>⋯ Más</b>. Ahí adentro están Editar, Favorita, Planificar, Mover a otro estado, Subir, +1 capítulo y Eliminar.</li><li><b>Ya vi:</b> al marcar “Ya vi” te pide nota rápida 0-10 y fecha. Podés saltarla.</li><li><b>No pierdas datos:</b> usá siempre el mismo archivo. Para pasar datos de un archivo a otro: viejo → Exportar JSON, nuevo → Importar → Combinar.</li></ol><div style="display:flex;gap:8px"><button class="btn" id="btnCerrarAyuda" type="button" data-action="cerrar-ayuda">Entendido</button></div></div></div>
+<div id="ayudaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ayudaModalTitulo"><div class="modal-card"><h3 id="ayudaModalTitulo" style="margin-top:0">Cómo se usa Pochoclo y play</h3><ol><li><b>Agregar:</b> tocá <b>＋ Agregar contenido</b>, escribí título (o link, o nota, o imagen) y <b>Guardar contenido</b>. Todo es opcional, pero necesitás al menos una de esas 4 cosas.</li><li><b>Ver tus listas:</b> usá la navegación de arriba: Todos / Quiero ver / Estoy viendo / Ya vi / Abandoné. Si filtraste una sola lista, tocá <b>Todos</b> para volver a las 4.</li><li><b>Editar / Eliminar / Mover:</b> cada tarjeta tiene un botón principal (ej: “Estoy viendo”) y un botón <b>⋯ Más</b>. Ahí adentro están Editar, Favorita, Planificar, Mover a otro estado, Subir, +1 capítulo y Eliminar.</li><li><b>Ya vi:</b> al marcar “Ya vi” te pide nota rápida 0-10 y fecha. Podés saltarla.</li><li><b>No pierdas datos:</b> usá siempre el mismo archivo. Para pasar datos de un archivo a otro: viejo → Exportar JSON, nuevo → Importar → Combinar.</li></ol><div style="display:flex;gap:8px"><button class="btn" id="btnCerrarAyuda" type="button" data-action="cerrar-ayuda">Entendido</button></div></div></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"><span id="toastMsg"></span><span id="toastActions"></span></div>
+
 <script>
 /* ================= MÓDULO: constantes y estado ================= */
 const SCHEMA_VERSION=4;
@@ -339,11 +498,13 @@ function actualizarAvisoBackup(){const aviso=document.getElementById('backupAvis
 function diffHtml(it){if(it.fuenteGeneral==='Rotten Tomatoes')return '';if(it.ratingPersonal==null||it.ratingGeneral==null)return '';const d=(it.ratingPersonal-it.ratingGeneral).toFixed(1);const cls=d>=0?'diff-pos':'diff-neg';return ` <span class="${cls}">Δ ${d>0?'+':''}${d}</span>`;}
 function ratingHtml(it){let h='';if(it.ratingPersonal!=null)h+=`<span class="pill orange">Yo: ${esc(String(it.ratingPersonal))}/10</span> `;if(it.fuenteGeneral==='Rotten Tomatoes'&&it.fuenteValor!=null&&it.fuenteValor!==''){h+=`<span class="pill blue">RT: ${esc(String(it.fuenteValor))}% críticas positivas</span> `;}else if(it.ratingGeneral!=null){h+=`<span class="pill blue">Web: ${esc(String(it.ratingGeneral))}/10${it.fuenteGeneral?' • '+esc(it.fuenteGeneral):''}</span>${diffHtml(it)} `;}if(!h)h='<span class="muted">Sin calificación</span>';return safeHtml(h);}
 function imgTag(it,cls){if(!it.img)return safeHtml('');const src=it.img.startsWith('idb:')?(imgStore[it.id]||''):(it.img);if(!src)return safeHtml('');return safeHtml(`<img class="${esc(cls||'')}" src="${esc(src)}" alt="Imagen de ${esc(it.titulo)}" referrerpolicy="no-referrer" loading="lazy">`);}
-function cardMeta(it){return safeHtml(`${it.tipo?`<span class="pill">${esc(it.tipo)}</span>`:''} ${it.canal?`<span class="pill">Canal: ${esc(it.canal)}</span>`:''} ${(it.etiquetas||[]).map(e=>`<span class="pill">${esc(e)}</span>`).join(' ')} <span class="pill green">${esc(displayPlataforma(it))}</span> ${it.estado==='abandonado'?'<span class="pill red">Abandoné</span>':''}`);}
+function estadoLabel(it){return it.estado==='viendo'?'Estoy viendo':it.estado==='visto'?'Ya vi':it.estado==='quiero'?'Quiero ver':it.estado==='abandonado'?'Abandoné':'';}
+function cardMeta(it){return safeHtml(`${it.canal?`<span class="pill">Canal: ${esc(it.canal)}</span>`:''} ${(it.etiquetas||[]).map(e=>`<span class="pill">${esc(e)}</span>`).join(' ')} <span class="pill green">${esc(displayPlataforma(it))}</span> ${it.estado==='abandonado'?'<span class="pill red">Abandoné</span>':''}`);}
 function menuItem(accion,id,etiqueta,extra){return `<button class="btn2" role="menuitem" data-action="${accion}" data-id="${esc(String(id))}"${extra?` ${extra}`:''}>${etiqueta}</button>`;}
-function cardActions(it){let primario='';if(it.estado==='quiero')primario=`<button class="btn2" data-action="mover" data-id="${esc(String(it.id))}" data-estado="viendo">▶ Estoy viendo</button>`;else if(it.estado==='viendo')primario=`<button class="btn2" data-action="mover" data-id="${esc(String(it.id))}" data-estado="visto">✓ Ya vi</button>`;else if(it.estado==='visto')primario=`<button class="btn2" data-action="editar" data-id="${esc(String(it.id))}">Editar</button>`;else primario=`<button class="btn2" data-action="mover" data-id="${esc(String(it.id))}" data-estado="quiero">Quiero ver</button>`;const resto=[];resto.push(menuItem('editar',it.id,'Editar'));resto.push(menuItem('fav',it.id,it.favorita?'Quitar de favoritas':'Marcar como favorita'));resto.push(menuItem('finde',it.id,it.recordatorio==='Este finde'?'Quitar de este finde':'Planificar para este finde'));if(it.estado!=='viendo')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="viendo">Estoy viendo</button>`);if(it.estado!=='visto')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="visto">Ya vi</button>`);if(it.estado!=='quiero')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="quiero">Quiero ver</button>`);if(it.estado!=='abandonado')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="abandonado">Abandoné</button>`);if(it.estado==='quiero')resto.push(menuItem('subir',it.id,'↑ Subir'));if(it.tipo==='Serie')resto.push(menuItem('cap',it.id,'+1 capítulo'));resto.push(`<button class="btn2 btn-danger" role="menuitem" data-action="eliminar" data-id="${esc(String(it.id))}">Eliminar</button>`);return safeHtml(`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">${primario}<details class="card-menu"><summary aria-label="Más acciones para ${esc(it.titulo)}">⋯ Más</summary><div class="card-menu-panel" role="menu">${resto.join('')}</div></details></div>`);}
-function card(it){const rec=etiquetaRecordatorio(it);const rewatch=parseRewatch(it.rewatch);return html`<div class="item">${it.img?imgTag(it,''):safeHtml(`<div class="noimg">${esc((it.titulo||'S').slice(0,1))}</div>`)}<div class="item-body">${rec?safeHtml(`<span class="badge-finde">Planificado: ${esc(rec)}</span> `):''}<b>${it.titulo}</b> ${it.favorita?'⭐':''}<br>${cardMeta(it)}<br>${ratingHtml(it)}<br><span class="muted">${it.fecha?`Visto: ${formatFechaCorta(it.fecha)} `:(it.estado==='visto'?'Visto: sin fecha ':'')}${it.fechaAgregado?`Agregado: ${formatFechaCorta(it.fechaAgregado)} `:''}${it.duracion?`Duración: ${it.duracion}`:''} ${it.temporada?`• T${it.temporada} C${it.capitulo||''}`:''} ${it.prioridad&&it.estado==='quiero'?`• Prioridad ${it.prioridad}`:''}</span>${it.progreso?safeHtml(`<p><b>Dónde lo dejaste:</b> ${esc(it.progreso)}</p>`):''}${it.notas?safeHtml(`<p>${esc(it.notas)}</p>`):''}${rewatch.length?safeHtml(`<p class="muted"><b>Rewatch (${rewatch.length}):</b><br>${rewatch.map(r=>r.fecha?`${esc(formatFechaCorta(r.fecha))} • ${r.nota!=null?esc(String(r.nota))+'/10 • ':''}${esc(r.comentario)}`:esc(r.cruda)).join('<br>')}</p>`):''}${it.recomendadoPor?safeHtml(`<p class="muted">Recomendado por: ${esc(it.recomendadoPor)}</p>`):''}${it.conQuien?safeHtml(`<p class="muted">Con: ${esc(it.conQuien)}</p>`):''}${it.recomienda?safeHtml(`<p class="muted">¿Lo recomendarías? <b>${esc(it.recomienda)}</b></p>`):''}<p class="muted">Disponible en: <b>${displayPlataforma(it)}</b>${it.link?safeHtml(`<br><a href="${esc(it.link.startsWith('http')?it.link:'https://'+it.link)}" target="_blank" rel="noopener">Abrir link</a>`):''}</p>${cardActions(it)}</div></div>`;}
-function cardCompact(it){return html`<div class="compact-item">${it.img?imgTag(it,''):safeHtml(`<div style="width:56px;height:84px;border-radius:8px;background:var(--blue);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0">${esc((it.titulo||'S').slice(0,1))}</div>`)}<div style="flex:1;min-width:0"><div class="ci-title">${it.titulo} ${it.favorita?'⭐':''}</div><div class="ci-meta">${it.tipo||''} • ${displayPlataforma(it)} • ${ratingHtml(it)} ${it.recordatorio?`• ${etiquetaRecordatorio(it)}`:''}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn2" data-action="mover" data-id="${esc(String(it.id))}" data-estado="visto">Ya vi</button><details class="card-menu"><summary aria-label="Más acciones">⋯ Más</summary><div class="card-menu-panel" role="menu">${menuItem('editar',it.id,'Editar')}${menuItem('fav',it.id,it.favorita?'Quitar de favoritas':'Marcar como favorita')}<button class="btn2 btn-danger" role="menuitem" data-action="eliminar" data-id="${esc(String(it.id))}">Eliminar</button></div></details></div></div>`;}
+function cardActions(it){let primario='';let etiquetaPrimario='';if(it.estado==='quiero'){primario='viendo';etiquetaPrimario='▶ Estoy viendo';}else if(it.estado==='viendo'){primario='visto';etiquetaPrimario='✓ Ya vi';}else if(it.estado==='visto'){etiquetaPrimario='Editar';}else{primario='quiero';etiquetaPrimario='Quiero ver';}const btnPrimario=it.estado==='visto'?`<button class="btn-card-primary" data-action="editar" data-id="${esc(String(it.id))}">Editar</button>`:`<button class="btn-card-primary" data-action="mover" data-id="${esc(String(it.id))}" data-estado="${primario}">${etiquetaPrimario}</button>`;const resto=[];resto.push(menuItem('editar',it.id,'Editar'));resto.push(menuItem('fav',it.id,it.favorita?'Quitar de favoritas':'Marcar como favorita'));resto.push(menuItem('finde',it.id,it.recordatorio==='Este finde'?'Quitar de este finde':'Planificar para este finde'));if(it.estado!=='viendo')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="viendo">Estoy viendo</button>`);if(it.estado!=='visto')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="visto">Ya vi</button>`);if(it.estado!=='quiero')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="quiero">Quiero ver</button>`);if(it.estado!=='abandonado')resto.push(`<button class="btn2" role="menuitem" data-action="mover" data-id="${esc(String(it.id))}" data-estado="abandonado">Abandoné</button>`);if(it.estado==='quiero')resto.push(menuItem('subir',it.id,'↑ Subir'));if(it.tipo==='Serie')resto.push(menuItem('cap',it.id,'+1 capítulo'));resto.push(`<button class="btn2 btn-danger" role="menuitem" data-action="eliminar" data-id="${esc(String(it.id))}">Eliminar</button>`);return safeHtml(`<div class="card-actions">${btnPrimario}<details class="card-menu"><summary aria-label="Más acciones para ${esc(it.titulo)}">⋯ Más</summary><div class="card-menu-panel" role="menu">${resto.join('')}</div></details>${it.link?safeHtml(`<a href="${esc(it.link.startsWith('http')?it.link:'https://'+it.link)}" target="_blank" rel="noopener" style="margin-left:auto;font-size:13px;font-weight:700">Ver ↗</a>`):''}</div>`);}
+function card(it){const rec=etiquetaRecordatorio(it);const rewatch=parseRewatch(it.rewatch);const tieneDetalle=!!(it.progreso||it.notas||rewatch.length||it.recomendadoPor||it.conQuien||it.recomienda||it.link);return html`<article class="item"><div class="poster">${it.img?imgTag(it,''):safeHtml(`<div class="noimg">${esc((it.titulo||'S').slice(0,1))}</div>`)}<div class="poster-top">${it.favorita?safeHtml(`<span class="fav-badge">⭐ Favorita</span>`):''}${rec?safeHtml(`<span class="badge-finde">Planificado: ${esc(rec)}</span>`):''}</div><div class="poster-bottom">${it.ratingPersonal!=null?safeHtml(`<span class="score-badge"><b>${esc(String(it.ratingPersonal))}</b><span>/10 · Yo</span></span>`):''}<span class="state-chip">${estadoLabel(it)}</span></div></div><div class="item-body"><div class="item-kicker">${it.tipo||'Contenido'} ${it.plataforma ? '· ' + displayPlataforma(it) : ''}</div><h3 class="item-title">${it.titulo}</h3><div class="item-tags">${cardMeta(it)}</div><div class="item-rating">${ratingHtml(it)}</div><div class="item-meta">${it.fecha?`Visto: ${formatFechaCorta(it.fecha)} `:''}${it.estado==='visto'&&!it.fecha?'Visto: sin fecha ':''}${it.fechaAgregado?`· Agregado: ${formatFechaCorta(it.fechaAgregado)} `:''}${it.duracion?`· ${it.duracion}`:''} ${it.temporada?`· T${it.temporada} C${it.capitulo||''}`:''} ${it.prioridad&&it.estado==='quiero'?`· Prioridad ${it.prioridad}`:''}</div>${tieneDetalle?safeHtml(`<details class="card-more"><summary>Notas y detalles</summary><div class="card-more-body">${it.progreso?safeHtml(`<p><b>Dónde lo dejaste:</b> ${esc(it.progreso)}</p>`):''}${it.notas?safeHtml(`<p>${esc(it.notas)}</p>`):''}${rewatch.length?safeHtml(`<p class="muted"><b>Rewatch (${rewatch.length}):</b><br>${rewatch.map(r=>r.fecha?`${esc(formatFechaCorta(r.fecha))} • ${r.nota!=null?esc(String(r.nota))+'/10 • ':''}${esc(r.comentario)}`:esc(r.cruda)).join('<br>')}</p>`):''}${it.recomendadoPor?safeHtml(`<p class="muted">Recomendado por: ${esc(it.recomendadoPor)}</p>`):''}${it.conQuien?safeHtml(`<p class="muted">Con: ${esc(it.conQuien)}</p>`):''}${it.recomienda?safeHtml(`<p class="muted">¿Lo recomendarías? <b>${esc(it.recomienda)}</b></p>`):''}<p class="muted">Disponible en: <b>${displayPlataforma(it)}</b>${it.link?safeHtml(`<br><a href="${esc(it.link.startsWith('http')?it.link:'https://'+it.link)}" target="_blank" rel="noopener">Abrir link</a>`):''}</p></div></details>`):''}${cardActions(it)}</div></article>`;}
+function cardCompact(it){return html`<div class="compact-item">${it.img?imgTag(it,''):safeHtml(`<div style="width:56px;height:84px;border-radius:8px;background:var(--ink-2);color:var(--amber);display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;font-family:var(--font-display);font-size:22px">${esc((it.titulo||'S').slice(0,1))}</div>`)}<div style="flex:1;min-width:0"><div class="ci-title">${it.titulo} ${it.favorita?'⭐':''}</div><div class="ci-meta">${it.tipo||''} • ${displayPlataforma(it)} • ${ratingHtml(it)} ${it.recordatorio?`• ${etiquetaRecordatorio(it)}`:''}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn-card-primary" data-action="mover" data-id="${esc(String(it.id))}" data-estado="visto">Ya vi</button><details class="card-menu"><summary aria-label="Más acciones">⋯ Más</summary><div class="card-menu-panel" role="menu">${menuItem('editar',it.id,'Editar')}${menuItem('fav',it.id,it.favorita?'Quitar de favoritas':'Marcar como favorita')}<button class="btn2 btn-danger" role="menuitem" data-action="eliminar" data-id="${esc(String(it.id))}">Eliminar</button></div></details></div></div>`;}
+
 
 /* ================= MÓDULO: render ================= */
 function getFilteredList(includeEstadoTab){const q=norm(document.getElementById('buscar').value||'');const ft=document.getElementById('fTipo').value;const fp=document.getElementById('fPlat').value;let list=data.items.filter(it=>{const hay=norm(it.titulo+' '+(it.notas||'')+' '+(it.plataforma||'')+' '+(it.otroSitio||'')+' '+(it.canal||'')+' '+((it.etiquetas||[]).join(' ')));return (!q||hay.includes(q))&&(!ft||it.tipo===ft)&&(!fp||it.plataforma===fp);});if(includeEstadoTab!==false){if(prefs.filtro==='favorita')list=list.filter(x=>x.favorita);else if(prefs.filtro==='finde')list=list.filter(x=>!!x.recordatorio&&(x.estado==='quiero'||x.estado==='viendo'));else if(prefs.filtro==='acompanado')list=list.filter(x=>x.conQuien&&x.conQuien!=='Solo/a'&&(x.estado==='quiero'||x.estado==='viendo'));else if(prefs.filtro!=='todos')list=list.filter(x=>x.estado===prefs.filtro);}const orden=document.getElementById('orden').value;if(orden==='titulo')list=[...list].sort((a,b)=>norm(a.titulo).localeCompare(norm(b.titulo)));else if(orden==='rating')list=[...list].sort((a,b)=>(b.ratingPersonal??-1)-(a.ratingPersonal??-1));else if(orden==='fecha')list=[...list].sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')));else if(orden==='recordatorio')list=[...list].sort((a,b)=>String(a.recordatorioFecha||'9999').localeCompare(String(b.recordatorioFecha||'9999')));else if(orden==='prioridad')list=[...list].sort((a,b)=>(a.prioridad??99)-(b.prioridad??99));else {/* Recientes: se mantiene el orden de inserción (unshift = más reciente primero). No ordenar por id: los nuevos son strings. */}return list;}
@@ -402,6 +563,7 @@ document.getElementById('tabs').addEventListener('keydown',e=>{if(e.key!=='Arrow
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 if(new URLSearchParams(location.search).get('test')==='1'){setTimeout(runTests,300);}
 render();});
+
 </script>
 </body>
 </html>
